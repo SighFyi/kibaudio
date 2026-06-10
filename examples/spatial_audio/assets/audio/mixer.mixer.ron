@@ -1,0 +1,7 @@
+(
+    buses: {
+        "master": (children: {
+            "sfx": (),
+        }),
+    },
+)

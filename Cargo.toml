@@ -1,0 +1,76 @@
+[package]
+name = "kibaudio"
+version = "0.1.0"
+edition = "2024"
+
+[lib]
+name = "kibaudio"
+path = "src/lib.rs"
+
+[workspace]
+
+[dependencies]
+bevy = { version = "0.18", default-features = false, features = [
+  "std",
+  "async_executor",
+  "bevy_asset",
+  "bevy_log",
+  "bevy_state",
+  "multi_threaded",
+] }
+kira = { version = "0.12", features = ["serde", "ogg", "vorbis", "wav", "flac"] }
+ron = "0.12"
+serde = { version = "1", features = ["derive"] }
+rand = "0.10"
+parking_lot = "0.12"
+mint = "0.5"
+
+# dev-dependencies are ONLY compiled for examples, tests, and benches.
+# This keeps the library lean (no windowing/renderer) while letting
+# examples run as real Bevy apps with a window.
+# NOTE: bevy_audio 0.18 is not published on crates.io, so we cannot use
+# default-features = true. Instead we cherry-pick the features we need.
+[dev-dependencies]
+bevy = { version = "0.18", default-features = false, features = [
+  "std",
+  "async_executor",
+  "bevy_asset",
+  "bevy_log",
+  "bevy_state",
+  "multi_threaded",
+  "bevy_winit",
+  "bevy_render",
+  "bevy_core_pipeline",
+  "bevy_sprite",
+  "bevy_sprite_render",
+  "bevy_ui",
+  "bevy_ui_render",
+  "bevy_text",
+  "bevy_camera",
+  "bevy_color",
+  "bevy_image",
+  "default_font",
+  "x11",
+  "wayland",
+  "png",
+] }
+
+[[example]]
+name = "minimal"
+path = "examples/minimal/main.rs"
+
+[[example]]
+name = "music_reactive"
+path = "examples/music_reactive/main.rs"
+
+[[example]]
+name = "sfx_showcase"
+path = "examples/sfx_showcase/main.rs"
+
+[[example]]
+name = "spatial_audio"
+path = "examples/spatial_audio/main.rs"
+
+[[example]]
+name = "audio_query_demo"
+path = "examples/audio_query_demo/main.rs"

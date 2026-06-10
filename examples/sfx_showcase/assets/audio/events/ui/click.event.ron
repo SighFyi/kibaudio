@@ -1,0 +1,8 @@
+// UI click — dry, snappy. Routed to sfx_ui bus (no reverb).
+(
+    bus: "sfx_ui",
+    playlist: (sounds: [( file: "click.ogg" )]),
+    max_instances: 2,
+    steal: Newest,
+    cooldown: 0.05,
+)

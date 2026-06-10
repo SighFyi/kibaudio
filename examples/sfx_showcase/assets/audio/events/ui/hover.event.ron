@@ -1,0 +1,10 @@
+// UI hover — dry (sfx_ui bus, no reverb send). Quiet, quick cooldown.
+(
+    bus: "sfx_ui",
+    playlist: (sounds: [( file: "hover.ogg" )]),
+    pitch: ( base: 1.0, variance: (0.0, 0.02) ),
+    volume: ( base: -6.0 ),
+    max_instances: 2,
+    steal: Newest,
+    cooldown: 0.03,
+)

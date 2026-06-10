@@ -1,0 +1,35 @@
+// Maps game modes to arrangements and defines how transitions between them behave.
+(
+    modes: {
+        "explore": (
+            arrangement: "audio/arrangements/explore/arrangement.ron",
+        ),
+        "combat": (
+            arrangement: "audio/arrangements/combat/arrangement.ron",
+        ),
+        "none": (
+            arrangement: None,
+        ),
+    },
+    transitions: {
+        // explore → combat: wait for bar end, 4-beat crossfade
+        ("explore", "combat"): (
+            exit_at: BarEnd,
+            crossfade_beats: 4,
+        ),
+        // combat → explore: wait for section end, 8-beat crossfade (gentler)
+        ("combat", "explore"): (
+            exit_at: SectionEnd,
+            crossfade_beats: 8,
+        ),
+        // anything → none: immediate fade
+        ("explore", "none"): (
+            exit_at: Immediate,
+            crossfade_beats: 0,
+        ),
+        ("combat", "none"): (
+            exit_at: Beat,
+            crossfade_beats: 2,
+        ),
+    },
+)

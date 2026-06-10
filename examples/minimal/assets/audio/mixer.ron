@@ -1,0 +1,9 @@
+// Minimal mixer: one master bus with an SFX child.
+// No effects, no sends — just volume grouping.
+(
+    buses: {
+        "master": (children: {
+            "sfx": (),
+        }),
+    },
+)

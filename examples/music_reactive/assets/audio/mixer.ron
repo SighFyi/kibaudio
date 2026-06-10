@@ -1,0 +1,23 @@
+// Music-reactive mixer: separate music and SFX buses with a shared reverb send.
+(
+    buses: {
+        "master": (children: {
+            "music": (
+                volume: -3.0,
+                effects: [
+                    { "Compressor": { "threshold": -12.0, "ratio": 3.0 } },
+                ],
+            ),
+            "sfx": (
+                sends: { "room_reverb": -12.0 },
+            ),
+        }),
+    },
+    sends: {
+        "room_reverb": (
+            effects: [
+                { "Reverb": { "mix": 0.0, "damping": 0.8 } },
+            ],
+        ),
+    },
+)

@@ -1,0 +1,6 @@
+// Looping engine sound — pitch and volume controlled per-instance at runtime.
+(
+    playlist: (sounds: [( file: "engine_loop.ogg" )]),
+    looping: true,
+    max_instances: 1,
+)

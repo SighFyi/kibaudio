@@ -1,0 +1,7 @@
+// Crisp UI click — single variant, no variance.
+(
+    playlist: (sounds: [( file: "release.ogg" )]),
+    max_instances: 2,
+    steal: Newest,
+    cooldown: 0.05,
+)

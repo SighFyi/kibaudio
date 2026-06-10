@@ -1,0 +1,57 @@
+// Combat arrangement: intense, driving.
+// Uses a pool of interchangeable loop segments for variety.
+// Higher intensity smoothly fades in more aggressive stems.
+// Demonstrates per-segment tempo changes and music interrupts.
+//
+// Stem file paths are relative to this arrangement's directory.
+// Use /path for asset-root-relative paths.
+(
+    bpm: 140.0,
+
+    // Declare the parameters this arrangement reads. Stem ParamBindings and
+    // pool / flow / interrupt conditions may only reference names in here.
+    parameters: {
+        "intensity": ( min: 0.0, max: 1.0, default: 0.0 ),
+    },
+
+    segments: {
+        "buildup": (
+            stems: {
+                "drums": ( file: "buildup_drums.ogg", play_mode: Once ),
+                "bass":  ( file: "buildup_bass.ogg",  play_mode: Once ),
+            },
+            bars: 4,
+        ),
+        "loop": (
+            stems: {
+                // Always full volume — no binding → Fixed(0.0 dB).
+                "drums": ( file: "drums.ogg" ),
+                "bass":  ( file: "bass.ogg" ),
+                // Lead smoothly fades in over 0.2–0.4 with an S-curve.
+                "lead": (
+                    file: "lead.ogg",
+                    volume: Param("intensity",
+                        (input: (0.2, 0.4), output: (-80.0, 0.0), curve: SCurve)),
+                ),
+                // FX fades in later, linear curve.
+                "fx": (
+                    file: "fx.ogg",
+                    volume: Param("intensity",
+                        (input: (0.6, 0.8), output: (-80.0, 0.0))),
+                ),
+            },
+            bars: 4,
+        ),
+    },
+
+    flow: (
+        entry: Segment("buildup"),
+        rules: [
+            (
+                from: Segment("buildup"),
+                next: Segment("loop"),
+                exit_at: SectionEnd,
+            ),
+        ],
+    ),
+)

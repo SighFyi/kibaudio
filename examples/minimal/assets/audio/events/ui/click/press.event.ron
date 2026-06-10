@@ -1,0 +1,7 @@
+// Button press click — one-shot, snappy.
+(
+    playlist: (sounds: [( file: "press.ogg" )]),
+    max_instances: 1,
+    steal: Newest,
+    cooldown: 0.05,
+)

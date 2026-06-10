@@ -1,0 +1,8 @@
+// NPC dialogue — routed to the dialogue bus which ducks music by -9dB.
+// Playing this automatically triggers ducking; stopping lets music restore.
+(
+    bus: "dialogue",
+    playlist: (sounds: [( file: "npc_line.ogg" )]),
+    max_instances: 1,
+    steal: Newest,
+)

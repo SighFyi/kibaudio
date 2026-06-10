@@ -1,0 +1,21 @@
+// Underwater snapshot — muffles SFX, compresses music, ducks dialogue.
+(
+    priority: 10,
+    fade_in: 0.8,
+    fade_out: 1.2,
+    overrides: {
+        "sfx": (
+            volume: -6.0,
+            effects: {
+                "Filter": { "cutoff": 800.0, "resonance": 0.7 },
+            },
+        ),
+        "music": (
+            volume: -12.0,
+            effects: {
+                "Compressor": { "threshold": -24.0, "ratio": 6.0 },
+            },
+        ),
+        "dialogue": ( volume: -3.0 ),
+    },
+)

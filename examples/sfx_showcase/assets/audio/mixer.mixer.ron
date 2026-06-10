@@ -1,0 +1,46 @@
+// Full mixer: hierarchical buses, insert effects, send routing, ducking.
+//
+//   master ─┬─ music (compressor)
+//           ├─ sfx ──┬─ sfx_impacts (highpass filter, heavy reverb send)
+//           │        └─ sfx_ui (no reverb — UI should be dry)
+//           └─ dialogue (compressor, ducks music)
+//
+//   sends: room_reverb
+//
+(
+    buses: {
+        "master": (children: {
+            "music": (
+                volume: -6.0,
+                effects: [
+                    { "Compressor": { "threshold": -18.0, "ratio": 4.0 } },
+                ],
+            ),
+            "sfx": (children: {
+                "sfx_impacts": (
+                    effects: [
+                        { "Filter": { "mode": "HighPass", "cutoff": 80.0, "resonance": 0.0 } },
+                    ],
+                    sends: { "room_reverb": -6.0 },
+                ),
+                "sfx_ui": (),
+            }),
+            "dialogue": (
+                effects: [
+                    { "Compressor": { "threshold": -15.0, "ratio": 3.0 } },
+                ],
+                ducks: [
+                    ( target: "music", amount: -9.0, fade: 0.3 ),
+                ],
+            ),
+        }),
+    },
+    sends: {
+        "room_reverb": (
+            effects: [
+                { "Filter": { "mode": "LowPass", "cutoff": 8000.0, "resonance": 0.0 } },
+                { "Reverb": { "mix": 0.4, "damping": 0.6 } },
+            ],
+        ),
+    },
+)

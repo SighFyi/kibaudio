@@ -1,0 +1,57 @@
+// Explore arrangement: calm, layered.
+// Two segments that loop based on flow rules.
+// The `intensity` parameter smoothly fades stems in and out.
+(
+    bpm: 100.0,
+
+    parameters: {
+        "intensity": ( min: 0.0, max: 1.0, default: 0.0 ),
+    },
+
+    segments: {
+        "intro": (
+            stems: {
+                // Pads are always audible.
+                "pads": ( file: "pads.wav" ),
+                // Melody fades in around intensity 0.3–0.5.
+                "melody": (
+                    file: "melody.wav",
+                    volume: Param("intensity",
+                        (input: (0.3, 0.5), output: (-80.0, 0.0), curve: SCurve)),
+                ),
+            },
+            bars: 4,
+            markers: { "swell": ( beat: 12 ) },
+        ),
+        "main_loop": (
+            stems: {
+                "pads": ( file: "pads.wav" ),
+                "melody": (
+                    file: "melody.wav",
+                    volume: Param("intensity",
+                        (input: (0.2, 0.4), output: (-80.0, 0.0), curve: SCurve)),
+                ),
+                "perc": (
+                    file: "perc.wav",
+                    volume: Param("intensity",
+                        (input: (0.5, 0.7), output: (-80.0, 0.0))),
+                ),
+            },
+            markers: {
+                "drop": ( beat: 0 ),
+                "fill": ( beat: 28 ),
+            },
+        ),
+    },
+
+    flow: (
+        entry: Segment("intro"),
+        rules: [
+            (
+                from: Segment("intro"),
+                next: Segment("main_loop"),
+                exit_at: SectionEnd,
+            ),
+        ],
+    ),
+)

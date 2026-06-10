@@ -1,0 +1,11 @@
+(
+    playlist: (sounds: [( file: "beacon.ogg" )]),
+    pitch: ( base: 1.0, variance: (-0.02, 0.02) ),
+    max_instances: 4,
+    cooldown: 0.1,
+    spatial: (
+        min_distance: 0.5,
+        max_distance: 15.0,
+        spatialization_strength: 1.0,
+    ),
+)

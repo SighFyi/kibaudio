@@ -1,0 +1,10 @@
+// Pause menu snapshot — heavily ducks music and SFX.
+(
+    priority: 20,
+    fade_in: 0.3,
+    fade_out: 0.3,
+    overrides: {
+        "music": ( volume: -18.0 ),
+        "sfx": ( volume: -40.0 ),
+    },
+)

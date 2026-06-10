@@ -1,0 +1,17 @@
+// Footstep with 3 variants — RandomNoRepeat avoids same sound twice in a row.
+// Audio files are colocated next to this config file.
+(
+    playlist: (
+        mode: RandomNoRepeat,
+        sounds: [
+            ( file: "footstep_01.ogg" ),
+            ( file: "footstep_02.ogg" ),
+            ( file: "footstep_03.ogg" ),
+        ],
+    ),
+    pitch: ( base: 1.0, variance: (-0.05, 0.05) ),
+    volume: ( variance: (-2.0, 0.0) ),
+    max_instances: 4,
+    steal: Oldest,
+    cooldown: 0.05,
+)

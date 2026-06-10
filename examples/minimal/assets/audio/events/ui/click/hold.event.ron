@@ -1,0 +1,11 @@
+// Looping hold sound — plays while button is held down.
+// No fade_in: starts instantly after the press sound.
+// max_instances: 1 with steal: Newest ensures re-pressing
+// cleanly replaces any existing hold sound.
+(
+    playlist: (sounds: [( file: "hold.ogg" )]),
+    volume: ( base: -30.0 ),
+    looping: true,
+    max_instances: 1,
+    steal: Newest,
+)

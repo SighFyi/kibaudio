@@ -1,0 +1,16 @@
+// Big explosion — routed to sfx_impacts bus (gets highpass + reverb send).
+// Uses WeightedRandom: explosion_01 plays 3x more often than explosion_02.
+(
+    bus: "sfx_impacts",
+    playlist: (
+        mode: WeightedRandom,
+        sounds: [
+            ( file: "explosion_01.ogg", weight: 3.0 ),
+            ( file: "explosion_02.ogg", weight: 1.0 ),
+        ],
+    ),
+    pitch: ( base: 1.0, variance: (-0.1, 0.1) ),
+    volume: ( variance: (-1.0, 0.0) ),
+    max_instances: 3,
+    cooldown: 0.1,
+)

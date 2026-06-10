@@ -1,0 +1,6 @@
+(
+    playlist: (sounds: [( file: "click.ogg" )]),
+    max_instances: 2,
+    steal: Newest,
+    cooldown: 0.05,
+)
